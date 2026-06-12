@@ -1,0 +1,37 @@
+[
+{
+    "signupname":"Vani113",
+    "signuppswd":"hello123"
+},    
+
+{
+    "username":"Vani113",
+    "password":"hello123",
+    "popupMessage":"Welcome Vani113"
+},
+{
+    "username":"Vani110",
+    "password":"hello123",
+    "popupMessage":"User does not exist."
+},
+
+{
+    "username":"Vani113",
+    "password":"hello120",
+    "popupMessage":"Wrong password."
+},
+{
+    "username":"Vani110",
+    "password":"hello120",
+    "popupMessage":"User does not exist."
+},
+{
+    "name1":"vani",
+    "country1":"india",
+    "city1":"Ekm",
+    "card1":"123456789",
+    "month1":"June",
+    "year1":"2026"
+}    
+
+]
