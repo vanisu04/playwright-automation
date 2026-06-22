@@ -13,22 +13,20 @@ import { defineConfig, devices } from '@playwright/test';
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
-  testDir: './Project',
-  /*testDir: './tests',
+  testDir: './tests',
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel:true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  /*retries: 2,
-  /*retries: process.env.CI ? 2 : 0,
+  //retries: 2,
   /* Opt out of parallel tests on CI. */
-  workers: 2,
+  workers:1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter:[
-    ['line'],
-     ['allure-playwright']
-    ],
+  reporter:[ ['list'],
+           ['html'],
+  ['allure-playwright']
+],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -36,11 +34,13 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    //screenshot:'on-first-failure',
-    //video:'on',
+    screenshot:"on-first-failure",
+    video:'on',
     headless:false,
-    launchOptions:{
-      slowMo:1000,
+    viewport: null,
+    launchOptions:{args: ['--window-size=1920,1080'],
+      slowMo:1000
+
     }
   },
 
@@ -50,8 +50,8 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-/*
-    {
+
+   /* {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
     },
@@ -89,4 +89,3 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
-

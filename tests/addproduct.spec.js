@@ -4,10 +4,8 @@ import{Addtocart} from "../projectpages/prjaddtocart"
 import{expect,test} from "@playwright/test"
 const logindata=require("../Utils/testdata.json")
 
-const validdata = logindata.filter(data=>data.scenario==="valid")
 
-for (const data of validdata){
-    test(`multiple login ${data.username} ${data.password}`,async({page})=>{ 
+    test('add product',async({page})=>{ 
             const Projectlogin1 = new Projectlogin(page)
             await Projectlogin1.goto()
             await Projectlogin1.clickbutton()
@@ -25,4 +23,3 @@ for (const data of validdata){
              await Addtocart1.clickbutton2()
     })
 
-}

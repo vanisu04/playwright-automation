@@ -36,7 +36,6 @@ test.beforeEach('main URL',async({page})=>{
             const Projectlogin1 = new Projectlogin(page)
             await Projectlogin1.clickbutton()
             await Projectlogin1.logindetails(logindata[4].username,logindata[4].password)
-     //       await Projectlogin1.clickbutton1()
             page.on('dialog',async dialog=>{
             expect(dialog.message()).toBe(logindata[4].popupMessage)
              await dialog.accept()   
